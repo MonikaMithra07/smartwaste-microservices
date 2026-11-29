@@ -1,101 +1,127 @@
 terraform {
   required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 5.0"
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 3.100"
     }
   }
 }
 
-provider "aws" {
-  region = "ap-south-1" # Mumbai region
+provider "azurerm" {
+  features {}
 }
 
-# Security Group opening ports for SSH, Frontend, API Gateway, and Eureka
-resource "aws_security_group" "smartwaste_sg" {
-  name        = "smartwaste-microservices-sg"
-  description = "Allow HTTP, Frontend, API Gateway, Eureka, and SSH"
-
-  ingress {
-    description = "SSH"
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  ingress {
-    description = "React Frontend"
-    from_port   = 5173
-    to_port     = 5173
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  ingress {
-    description = "API Gateway"
-    from_port   = 8080
-    to_port     = 8080
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  ingress {
-    description = "Eureka Dashboard"
-    from_port   = 8761
-    to_port     = 8761
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
+resource "azurerm_resource_group" "smartwaste_rg" {
+  name     = "smartwaste-soa-rg"
+  location = "Central India"
 }
 
-# Ubuntu 22.04 LTS AMI in ap-south-1
-data "aws_ami" "ubuntu" {
-  most_recent = true
-  owners      = ["099720109477"] # Canonical
+resource "azurerm_virtual_network" "smartwaste_vnet" {
+  name                = "smartwaste-vnet"
+  address_space       = ["10.0.0.0/16"]
+  location            = azurerm_resource_group.smartwaste_rg.location
+  resource_group_name = azurerm_resource_group.smartwaste_rg.name
+}
 
-  filter {
-    name   = "name"
-    values = ["ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"]
+resource "azurerm_subnet" "smartwaste_subnet" {
+  name                 = "smartwaste-subnet"
+  resource_group_name  = azurerm_resource_group.smartwaste_rg.name
+  virtual_network_name = azurerm_virtual_network.smartwaste_vnet.name
+  address_prefixes     = ["10.0.1.0/24"]
+}
+
+resource "azurerm_public_ip" "smartwaste_ip" {
+  name                = "smartwaste-public-ip"
+  location            = azurerm_resource_group.smartwaste_rg.location
+  resource_group_name = azurerm_resource_group.smartwaste_rg.name
+  allocation_method   = "Static"
+  sku                 = "Standard"
+}
+
+resource "azurerm_network_security_group" "smartwaste_nsg" {
+  name                = "smartwaste-nsg"
+  location            = azurerm_resource_group.smartwaste_rg.location
+  resource_group_name = azurerm_resource_group.smartwaste_rg.name
+
+  security_rule {
+    name                       = "Allow-SSH-And-Microservices"
+    priority                   = 100
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_ranges    = ["22", "8080", "8761", "5173"]
+    source_address_prefix      = "*"
+    destination_address_prefix = "*"
   }
 }
 
-# EC2 Instance with automated Docker & Compose bootstrap
-resource "aws_instance" "smartwaste_server" {
-  ami                    = data.aws_ami.ubuntu.id
-  instance_type          = "t3.medium" # 4GB RAM recommended for 7 Spring Boot containers
-  vpc_security_group_ids = [aws_security_group.smartwaste_sg.id]
+resource "azurerm_network_interface" "smartwaste_nic" {
+  name                = "smartwaste-nic"
+  location            = azurerm_resource_group.smartwaste_rg.location
+  resource_group_name = azurerm_resource_group.smartwaste_rg.name
 
-  user_data = <<-EOF
-              #!/bin/bash
-              apt-get update -y
-              apt-get install -y docker.io docker-compose-v2 git
-              systemctl start docker
-              systemctl enable docker
-              usermod -aG docker ubuntu
-              EOF
-
-  tags = {
-    Name = "SmartWaste-Microservices-Host"
+  ip_configuration {
+    name                          = "internal"
+    subnet_id                     = azurerm_subnet.smartwaste_subnet.id
+    private_ip_address_allocation = "Dynamic"
+    public_ip_address_id          = azurerm_public_ip.smartwaste_ip.id
   }
 }
 
-output "public_ip" {
-  description = "Public IP of the SmartWaste EC2 Server"
-  value       = aws_instance.smartwaste_server.public_ip
+resource "azurerm_network_interface_security_group_association" "nsg_assoc" {
+  network_interface_id      = azurerm_network_interface.smartwaste_nic.id
+  network_security_group_id = azurerm_network_security_group.smartwaste_nsg.id
+}
+
+resource "azurerm_linux_virtual_machine" "smartwaste_vm" {
+  name                            = "smartwaste-microservices-vm"
+  resource_group_name             = azurerm_resource_group.smartwaste_rg.name
+  location                        = azurerm_resource_group.smartwaste_rg.location
+  size                            = "Standard_B2s"
+  admin_username                  = "azureuser"
+  admin_password                  = "SmartWaste@2026"
+  disable_password_authentication = false
+
+  network_interface_ids = [
+    azurerm_network_interface.smartwaste_nic.id,
+  ]
+
+  os_disk {
+    caching              = "ReadWrite"
+    storage_account_type = "Standard_LRS"
+  }
+
+  source_image_reference {
+    publisher = "Canonical"
+    offer     = "0001-com-ubuntu-server-jammy"
+    sku       = "22_04-lts"
+    version   = "latest"
+  }
+
+  custom_data = base64encode(<<-EOF
+    #!/bin/bash
+    apt-get update -y
+    apt-get install -y docker.io docker-compose-v2 git nodejs npm
+    systemctl start docker
+    systemctl enable docker
+    usermod -aG docker azureuser
+    cd /home/azureuser
+    git clone https://github.com/MonikaMithra07/smartwaste-microservices.git
+    cd smartwaste-microservices
+    docker compose up -d --build
+  EOF
+  )
+}
+
+output "live_public_ip" {
+  value = azurerm_public_ip.smartwaste_ip.ip_address
 }
 
 output "api_gateway_url" {
-  value = "http://${aws_instance.smartwaste_server.public_ip}:8080"
+  value = "http://${azurerm_public_ip.smartwaste_ip.ip_address}:8080"
 }
 
 output "eureka_dashboard_url" {
-  value = "http://${aws_instance.smartwaste_server.public_ip}:8761"
+  value = "http://${azurerm_public_ip.smartwaste_ip.ip_address}:8761"
 }

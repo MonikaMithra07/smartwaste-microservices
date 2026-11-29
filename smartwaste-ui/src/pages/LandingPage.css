@@ -1,0 +1,373 @@
+/* Container & Base Styles */
+.landing-root {
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #111827;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Navigation Bar */
+.lp-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 64px;
+  background: #ffffff;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.lp-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.lp-brand-icon {
+  background-color: #059669;
+  color: #ffffff;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lp-brand-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #064e3b;
+}
+
+.lp-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.lp-nav-link {
+  color: #4b5563;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+
+.lp-nav-link:hover {
+  color: #059669;
+}
+
+.lp-btn-login {
+  background-color: #059669;
+  color: #ffffff;
+  padding: 9px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 0.15s;
+}
+
+.lp-btn-login:hover {
+  background-color: #047857;
+}
+
+/* Hero Section */
+.lp-hero-section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 60px 32px 80px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.lp-hero-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.lp-pill-badge {
+  display: inline-block;
+  background-color: #f0fdf4;
+  color: #059669;
+  border: 1px solid #bbf7d0;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.lp-hero-title {
+  font-size: 2.85rem;
+  line-height: 1.15;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 20px;
+  letter-spacing: -0.5px;
+}
+
+.lp-hero-sub {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #64748b;
+  margin: 0 0 32px;
+}
+
+.lp-hero-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lp-btn-primary {
+  background-color: #059669;
+  color: #ffffff;
+  padding: 12px 26px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.15s;
+}
+
+.lp-btn-primary:hover {
+  background-color: #047857;
+}
+
+.lp-btn-secondary {
+  background-color: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.lp-btn-secondary:hover {
+  background-color: #f8fafc;
+}
+
+/* Hero Right Preview Card */
+.lp-hero-preview-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+}
+
+.lp-preview-caption {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+}
+
+/* System Overview Flow */
+.lp-flow-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.lp-flow-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lp-flow-tag {
+  background-color: #ffffff;
+  color: #064e3b;
+  border: 1px solid #86efac;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.lp-flow-arrow {
+  color: #059669;
+  font-size: 0.85rem;
+}
+
+/* Bin Telemetry Cards Grid */
+.lp-bins-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.lp-bin-box {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.lp-bin-id {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.lp-bin-graphic {
+  width: 100%;
+  height: 64px;
+  background-color: #f1f5f9;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+
+.lp-bin-fill {
+  width: 100%;
+  border-radius: 0 0 8px 8px;
+}
+
+.lp-bin-fill.normal {
+  background-color: #10b981;
+}
+
+.lp-bin-fill.critical {
+  background-color: #ef4444;
+}
+
+.lp-bin-fill.warning {
+  background-color: #f59e0b;
+}
+
+.lp-bin-pct {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.lp-bin-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.lp-bin-status.normal { color: #059669; }
+.lp-bin-status.critical { color: #dc2626; }
+.lp-bin-status.warning { color: #d97706; }
+
+/* System Features Section */
+.lp-features-section {
+  background-color: #f8fafc;
+  padding: 72px 32px 90px;
+  text-align: center;
+  border-top: 1px solid #f1f5f9;
+}
+
+.lp-features-header h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 10px;
+}
+
+.lp-features-header p {
+  color: #64748b;
+  font-size: 1rem;
+  margin: 0 0 48px;
+}
+
+.lp-features-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  text-align: left;
+}
+
+.lp-feature-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.lp-feature-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+.lp-feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: #ecfdf5;
+  color: #059669;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.lp-feature-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 8px;
+}
+
+.lp-feature-card p {
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .lp-hero-section {
+    grid-template-columns: 1fr;
+  }
+  .lp-features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lp-navbar {
+    padding: 16px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .lp-features-grid {
+    grid-template-columns: 1fr;
+  }
+  .lp-bins-row {
+    grid-template-columns: 1fr;
+  }
+  .lp-hero-title {
+    font-size: 2.1rem;
+  }
+}

@@ -3,3 +3,6 @@ target/
 .settings/
 .project
 .classpath
+.terraform/
+*.tfstate
+*.tfstate.*

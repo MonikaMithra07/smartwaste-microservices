@@ -2,17 +2,19 @@
 
 
 
-An event-driven, service-oriented Smart Waste Management platform built with \*\*Spring Boot 3\*\*, \*\*Spring Cloud (Eureka, Gateway, OpenFeign)\*\*, \*\*JWT Security\*\*, \*\*PostgreSQL\*\*, \*\*React (Vite)\*\*, \*\*Docker\*\*, and \*\*Terraform\*\*.
+An event-driven, service-oriented Smart Waste Management platform built with \*\*Spring Boot 3\*\*, \*\*Spring Cloud (Eureka, Gateway, OpenFeign)\*\*, \*\*JWT Security\*\*, \*\*PostgreSQL\*\*, \*\*React (Vite)\*\*, \*\*Docker\*\*, and \*\*Terraform (IaC)\*\*.
 
 
 
-\## Live Deployment \& Repositories
+\## Live Deployment \& Unified Repository
 
-\* \*\*Live Web Dashboard:\*\* https://smartwaste-dashboard-4orl.onrender.com
+\* \*\*Live Cloud Web Dashboard:\*\* \[https://smartwaste-dashboard-4orl.onrender.com](https://smartwaste-dashboard-4orl.onrender.com)
 
-\* \*\*Backend Microservices Repo:\*\* https://github.com/MonikaMithra07/smartwaste-microservices
+\* \*\*Complete Project Monorepo (Backend + Frontend + Docker + Terraform + Tests):\*\* \[https://github.com/MonikaMithra07/smartwaste-microservices](https://github.com/MonikaMithra07/smartwaste-microservices)
 
-\* \*\*Frontend React UI Repo:\*\* https://github.com/MonikaMithra07/smartwaste-ui
+
+
+\---
 
 
 
@@ -34,7 +36,7 @@ An event-driven, service-oriented Smart Waste Management platform built with \*\
 
 &#x20;        ├──► \[Auth Service]      (JWT Issuance \& BCrypt Role Security)
 
-&#x20;        ├──► \[Bin Service]       (IoT Fill-Level Telemetry \& Threshold Alerts)
+&#x20;        ├──► \[Bin Service]       (IoT Fill-Level Telemetry \& 80% Threshold Alerts)
 
 &#x20;        ├──► \[Citizen Service]   (Overflow \& Issue Reporting)
 
